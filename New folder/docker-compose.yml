@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  php:
+    build: ./php
+    container_name: php-app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./php/src:/var/www/html
+    depends_on:
+      - mysql
+    networks:
+      - appnet
+
+  mysql:
+    build: ./mysql
+    container_name: mysql-db
+    restart: always
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - appnet
+
+volumes:
+  db_data:
+
+networks:
+  appnet:
+    driver: bridge
